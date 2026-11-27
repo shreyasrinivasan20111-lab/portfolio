@@ -128,6 +128,39 @@
     settle();
   }
 
+  /* ── horizontal timeline ─────────────────────────────────
+     The scroll container does the scrolling; these two buttons
+     only nudge it by one column and then reflect where it
+     ended up. The step is measured rather than assumed, so it
+     keeps up with the fluid column width and gap. */
+  document.querySelectorAll('.htimeline-wrap').forEach(wrap => {
+    const rail = wrap.querySelector('.htimeline');
+    const prev = wrap.querySelector('[data-h-prev]');
+    const next = wrap.querySelector('[data-h-next]');
+    if (!rail || !prev || !next) return;
+
+    const step = () => {
+      const items = rail.children;
+      if (items.length < 2) return rail.clientWidth;
+      return items[1].getBoundingClientRect().left
+           - items[0].getBoundingClientRect().left;
+    };
+
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      prev.disabled = rail.scrollLeft <= 1;
+      next.disabled = rail.scrollLeft >= max - 1;
+    };
+
+    prev.addEventListener('click', () => rail.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => rail.scrollBy({ left:  step() }));
+    rail.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    /* the web fonts can land after first paint and change the scroll width */
+    if (document.fonts?.ready) document.fonts.ready.then(sync);
+    sync();
+  });
+
   /* ── art carousel ────────────────────────────────────────
      Carried over from the old gallery page. The offset from
      centre is the only thing the script decides; CSS turns
