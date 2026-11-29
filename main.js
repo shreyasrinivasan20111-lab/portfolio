@@ -308,7 +308,7 @@
      hero reading as blank with no way back. Well past the
      point every one of them should have finished, cancel
      anything still unfinished and let the base styles stand. */
-  const HERO = '.hero-kicker, .hero-lede, .hero-actions, .scroll-cue, .hero-name span > i';
+  const HERO = '.hero-kicker, .hero-lede, .hero-actions, .scroll-cue, .hero-name span > i, .hero-collage';
   setTimeout(() => {
     document.querySelectorAll(HERO).forEach(el => {
       if (!el.getAnimations) return;

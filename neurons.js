@@ -104,7 +104,7 @@
       const pts = buckets[k];
       if (!pts.length) continue;
       /* the bucket's midpoint alpha — within one step of each link's own */
-      ctx.strokeStyle = `rgba(255,138,60,${(((k + 0.5) / BUCKETS) * 0.3).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(29,170,206,${(((k + 0.5) / BUCKETS) * 0.3).toFixed(3)})`;
       ctx.beginPath();
       for (let m = 0; m < pts.length; m += 4) {
         ctx.moveTo(pts[m], pts[m + 1]); ctx.lineTo(pts[m + 2], pts[m + 3]);
@@ -124,7 +124,7 @@
       for (let k = 0; k < BUCKETS; k++) {
         const pts = buckets[k];
         if (!pts.length) continue;
-        ctx.strokeStyle = `rgba(255,192,122,${(((k + 0.5) / BUCKETS) * 0.62).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(79,214,245,${(((k + 0.5) / BUCKETS) * 0.62).toFixed(3)})`;
         ctx.beginPath();
         for (let m = 0; m < pts.length; m += 4) {
           ctx.moveTo(pts[m], pts[m + 1]); ctx.lineTo(pts[m + 2], pts[m + 3]);
@@ -136,12 +136,12 @@
     for (const n of nodes) {
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = n.hot ? 'rgba(255,192,122,.95)' : 'rgba(150,186,238,.5)';
+      ctx.fillStyle = n.hot ? 'rgba(79,214,245,.95)' : 'rgba(120,170,205,.45)';
       ctx.fill();
       if (n.hot) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r * 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,106,22,.08)';
+        ctx.fillStyle = 'rgba(29,170,206,.1)';
         ctx.fill();
       }
     }
@@ -160,11 +160,11 @@
         const b = nodes[j];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d > LINK) continue;
-        ctx.strokeStyle = `rgba(255,138,60,${((1 - d / LINK) * 0.22).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(29,170,206,${((1 - d / LINK) * 0.22).toFixed(3)})`;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-      ctx.fillStyle = a.hot ? 'rgba(255,192,122,.9)' : 'rgba(150,186,238,.45)';
+      ctx.fillStyle = a.hot ? 'rgba(79,214,245,.9)' : 'rgba(120,170,205,.4)';
       ctx.fill();
     }
   }
