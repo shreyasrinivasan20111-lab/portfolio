@@ -318,6 +318,15 @@
     });
   }, 2600);
 
+  /* ── keep the artwork where it is ──────────────────────
+     No dragging an image out of the page and no right-click
+     "Save image". It will not stop a determined copier (a
+     screenshot always works), but it removes the easy route. */
+  const isImg = e => e.target instanceof Element && e.target.closest('img, picture, figure');
+  document.addEventListener('dragstart',   e => { if (isImg(e)) e.preventDefault(); });
+  document.addEventListener('contextmenu', e => { if (isImg(e)) e.preventDefault(); });
+  document.querySelectorAll('img').forEach(img => img.setAttribute('draggable', 'false'));
+
   /* ── footer year ─────────────────────────────────────── */
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();

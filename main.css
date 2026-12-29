@@ -511,6 +511,13 @@ body::before {
     radial-gradient(60% 100% at 50% 0%, rgba(255,255,255,.3), transparent 70%);
 }
 
+/* the artwork cannot be dragged out, selected, or long-pressed to save */
+img {
+  -webkit-user-drag: none; user-drag: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+
 /* ── layout ──────────────────────────────────────────────── */
 .wrap { width: min(1180px, 100%); margin-inline: auto; padding-inline: var(--gut); }
 .band { padding-block: var(--band); }
